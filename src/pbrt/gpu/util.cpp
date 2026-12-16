@@ -10,6 +10,8 @@
 #include <pbrt/util/log.h>
 #include <pbrt/util/print.h>
 
+#include <vulkan/vulkan.h>
+
 #include <algorithm>
 #include <vector>
 
@@ -48,13 +50,13 @@ void GPUInit() {
         CUDA_CHECK(cudaGetDeviceProperties(&deviceProperties, i));
         CHECK(deviceProperties.canMapHostMemory);
 
-    #if CUDART_VERSION >= 13000
+#if CUDART_VERSION >= 13000
         int clockRateKHz = 0;
         cudaDeviceGetAttribute(&clockRateKHz, cudaDevAttrClockRate, i);
         float clockRate = clockRateKHz;
-    #else
+#else
         float clockRate = deviceProperties.clockRate;
-    #endif
+#endif
 
         std::string deviceString = StringPrintf(
             "CUDA device %d (%s) with %f MiB, %d SMs running at %f MHz "
@@ -252,5 +254,4 @@ void ReportKernelStats() {
     Printf("\nTotal rendering time: %9.2f ms\n", totalMS);
     Printf("\n");
 }
-
 }  // namespace pbrt

@@ -36,3 +36,6 @@
 [submodule "src/ext/zlib"]
 	path = src/ext/zlib
 	url = https://github.com/madler/zlib.git
+[submodule "src/ext/gtest"]
+	path = src/ext/gtest
+	url = https://github.com/google/googletest.git

@@ -109,6 +109,9 @@ void InitPBRT(const PBRTOptions &opt) {
         Triangle::Init(alloc);
         BilinearPatch::Init(alloc);
 #else
+        // meant to use vulkan instead
+        // Create sdl3 window
+        // kkkkkk
         LOG_FATAL("Options::useGPU set with non-GPU build");
 #endif
     } else {
